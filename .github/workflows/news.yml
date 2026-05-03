@@ -1,0 +1,52 @@
+name: Generate Newspaper
+
+on:
+  schedule:
+  - cron: '0 6 * * 6'  # Saturday 6am UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Generate issue
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      run: make news
+
+    - name: Prepare site
+      run: |
+        mkdir -p site
+        cp issue.md site/
+        cp CNAME site/
+        cp index.html site/ 2>/dev/null || true
+
+    - name: Commit issue
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add issue.md
+        git diff --cached --quiet || git commit -m "Publish issue $(date +%Y-%m-%d)"
+        git push
+
+    - name: Upload Pages artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: site
+
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v4

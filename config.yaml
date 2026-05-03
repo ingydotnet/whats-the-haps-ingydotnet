@@ -1,0 +1,29 @@
+name: The Ingy Daily
+tagline: What's the haps?
+schedule: weekly
+site: ingy.whatsthehaps.net
+
+plugins:
+  github:
+    repos:
+    - ingydotnet/yamlscript
+    - yaml/yamlscript
+    - ingydotnet/git-hub
+    - makeplus/makes
+    brief: |
+      Cover notable commits, PRs, and issues from the past week.
+      Focus on architectural decisions, breaking changes, and new
+      features -- not routine maintenance. Conversational tone,
+      ~400 words total.
+  xkcd:
+    relevance: true
+  music:
+    artist: Steely Dan
+
+layout:
+- section: Front Page
+  plugin: github
+- section: The Funnies
+  plugin: xkcd
+- section: Steely Dan Corner
+  plugin: music
