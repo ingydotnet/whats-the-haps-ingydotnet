@@ -2,7 +2,7 @@
 
 > What's the haps?
 
-**Week of April 27 -- May 3, 2026** | Issue #1
+**May 3, 2026** | Issue #1
 
 ---
 
